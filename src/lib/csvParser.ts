@@ -53,10 +53,15 @@ export const parseCSVData = (csvText: string): BranchData[] => {
 
     const values = parseCSVLine(line);
     
-    // Need at least 22 columns (0-21 index)
+    // Need at least 22 columns (0-21 index) for base data, profit fields optional
     if (values.length < 22 || !values[0]) continue;
 
     try {
+      // Calculate profit achievement percent if target exists
+      const profitTarget = parseNumber(values[22] || "0");
+      const profitAch = parseNumber(values[23] || "0");
+      const profitAchPercent = profitTarget > 0 ? (profitAch / profitTarget) * 100 : parseNumber(values[24] || "0");
+
       data.push({
         branchName: values[0].trim(),
         hireCollectionTarget: parseNumber(values[1]),
@@ -80,6 +85,9 @@ export const parseCSVData = (csvText: string): BranchData[] => {
         onlyDpQty: parseNumber(values[19]),
         onlyDpWithoutReschedule: parseNumber(values[20]),
         threeMonthNoCollManual: parseNumber(values[21]),
+        profitTarget: profitTarget,
+        profitAch: profitAch,
+        profitAchPercent: profitAchPercent,
       });
     } catch (error) {
       console.warn(`Error parsing row ${i + 1}:`, error, values);

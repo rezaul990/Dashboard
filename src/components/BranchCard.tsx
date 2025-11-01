@@ -201,6 +201,26 @@ export const BranchCard = ({ data }: BranchCardProps) => {
             </div>
           </div>
         </div>
+
+        <Separator />
+
+        {/* Row 10: Profit Target, Achievement, and Percentage */}
+        <div className="space-y-2">
+          <div className="grid grid-cols-3 gap-3">
+            <div>
+              <p className="text-xs text-muted-foreground">Profit Target</p>
+              <p className="font-semibold text-sm">{formatCurrency(data.profitTarget)}</p>
+            </div>
+            <div>
+              <p className="text-xs text-muted-foreground">Profit Achievement</p>
+              <p className="font-semibold text-sm">{formatCurrency(data.profitAch)}</p>
+            </div>
+            <div>
+              <p className="text-xs text-muted-foreground">Profit Achievement %</p>
+              <p className="font-semibold text-sm">{formatPercent(data.profitAchPercent)}</p>
+            </div>
+          </div>
+        </div>
       </CardContent>
     </Card>
   );

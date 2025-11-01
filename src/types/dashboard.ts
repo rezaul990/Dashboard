@@ -21,6 +21,9 @@ export interface BranchData {
   onlyDpQty: number;
   onlyDpWithoutReschedule: number;
   threeMonthNoCollManual: number;
+  profitTarget: number;
+  profitAch: number;
+  profitAchPercent: number;
 }
 
 export interface DashboardMetrics {

@@ -44,6 +44,9 @@ interface AllMetrics {
   onlyDpQty: number;
   onlyDpWithoutReschedule: number;
   threeMonthNoCollManual: number;
+  profitTarget: number;
+  profitAch: number;
+  profitAchPercent: number;
   totalBranches: number;
 }
 
@@ -69,6 +72,8 @@ const calculateAllMetrics = (data: BranchData[]): AllMetrics => {
       onlyDpQty: acc.onlyDpQty + branch.onlyDpQty,
       onlyDpWithoutReschedule: acc.onlyDpWithoutReschedule + branch.onlyDpWithoutReschedule,
       threeMonthNoCollManual: acc.threeMonthNoCollManual + branch.threeMonthNoCollManual,
+      profitTarget: acc.profitTarget + branch.profitTarget,
+      profitAch: acc.profitAch + branch.profitAch,
     }),
     {
       hireCollectionTarget: 0,
@@ -90,6 +95,8 @@ const calculateAllMetrics = (data: BranchData[]): AllMetrics => {
       onlyDpQty: 0,
       onlyDpWithoutReschedule: 0,
       threeMonthNoCollManual: 0,
+      profitTarget: 0,
+      profitAch: 0,
     }
   );
 
@@ -101,10 +108,15 @@ const calculateAllMetrics = (data: BranchData[]): AllMetrics => {
     ? (totals.hireCollection / totals.hireSales) * 100
     : 0;
 
+  const profitAchPercent = totals.profitTarget > 0
+    ? (totals.profitAch / totals.profitTarget) * 100
+    : 0;
+
   return {
     ...totals,
     hireCollectionAchPercent,
     hireSalesVsCollectionRatio,
+    profitAchPercent,
     totalBranches: data.length,
   };
 };
@@ -461,6 +473,31 @@ const Index = () => {
                     icon={AlertTriangle}
                     description="Accounts with no collection for 3 months"
                     variant="destructive"
+                  />
+                </div>
+
+                {/* Row 10: Profit Target, Achievement, and Percentage */}
+                <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+                  <MetricCard
+                    title="Profit Target"
+                    value={formatCurrency(metrics.profitTarget)}
+                    icon={Target}
+                    description="Total profit target"
+                    variant="default"
+                  />
+                  <MetricCard
+                    title="Profit Achievement"
+                    value={formatCurrency(metrics.profitAch)}
+                    icon={TrendingUp}
+                    description="Total profit achievement"
+                    variant="default"
+                  />
+                  <MetricCard
+                    title="Profit Achievement %"
+                    value={`${metrics.profitAchPercent.toFixed(1)}%`}
+                    icon={BarChart3}
+                    description="Profit achievement percentage"
+                    variant={metrics.profitAchPercent >= 100 ? "success" : "warning"}
                   />
                 </div>
               </div>
